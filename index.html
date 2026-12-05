@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STUDIO UENO 予約</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: #f5f6f8;
+      color: #243247;
+    }
+    header {
+      background: #17263e;
+      color: white;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    main {
+      max-width: 480px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 22px;
+    }
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+      margin-top: 8px;
+      font-size: 16px;
+      border-radius: 8px;
+    }
+    input, select { border: 1px solid #ccc; }
+    button {
+      background: #17263e;
+      color: white;
+      border: 0;
+      margin-top: 24px;
+    }
+    #result {
+      margin-top: 18px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>STUDIO UENO</h1>
+    <p>撮影スタジオ予約</p>
+  </header>
+  <main>
+    <div class="card">
+      <h2>ご利用希望日時</h2>
+      <label for="date">利用日</label>
+      <input id="date" type="date">
+
+      <label for="time">開始時間</label>
+      <input id="time" type="time" value="10:00">
+
+      <label for="hours">利用時間</label>
+      <select id="hours">
+        <option value="3">3時間</option>
+        <option value="4">4時間</option>
+        <option value="5">5時間</option>
+        <option value="6">6時間</option>
+        <option value="7">7時間</option>
+        <option value="8">8時間</option>
+        <option value="9">9時間</option>
+        <option value="10">10時間</option>
+        <option value="11">11時間</option>
+        <option value="12">12時間</option>
+      </select>
+
+      <label for="people">利用人数</label>
+      <input id="people" type="number" min="1" value="5">
+
+      <button onclick="preview()">内容を確認</button>
+      <div id="result" aria-live="polite"></div>
+    </div>
+  </main>
+  <script>
+    function preview() {
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      const hours = Number(document.getElementById("hours").value);
+      const people = Number(document.getElementById("people").value);
+      const result = document.getElementById("result");
+
+      if (!date || !time || !Number.isInteger(people) || people < 1) {
+        result.textContent = "日付・時間・人数を正しく入力してください。";
+        return;
+      }
+
+      const tier = people <= 5 ? 0 : people <= 12 ? 1 : 2;
+      const price = hours * 3500 + tier * 500;
+
+      result.textContent =
+        `利用日：${date} / 開始：${time} / ` +
+        `${hours}時間 / ${people}名 / ` +
+        `参考料金：${price.toLocaleString()}円（税込）`;
+    }
+  </script>
+</body>
+</html>
