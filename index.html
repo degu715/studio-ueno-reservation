@@ -1,115 +1,33 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>STUDIO UENO 予約</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: sans-serif;
-      background: #f5f6f8;
-      color: #243247;
-    }
-    header {
-      background: #17263e;
-      color: white;
-      padding: 28px 20px;
-      text-align: center;
-    }
-    main {
-      max-width: 480px;
-      margin: 24px auto;
-      padding: 0 16px;
-    }
-    .card {
-      background: white;
-      border-radius: 16px;
-      padding: 22px;
-    }
-    label {
-      display: block;
-      margin-top: 18px;
-      font-weight: bold;
-    }
-    input, select, button {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px;
-      margin-top: 8px;
-      font-size: 16px;
-      border-radius: 8px;
-    }
-    input, select { border: 1px solid #ccc; }
-    button {
-      background: #17263e;
-      color: white;
-      border: 0;
-      margin-top: 24px;
-    }
-    #result {
-      margin-top: 18px;
-      line-height: 1.8;
-    }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUDIO UENO | ご利用予約（デモ）</title>
+<style>
+:root{--navy:#192840;--muted:#68778a;--line:#e1e7ef;--bg:#f5f7fa;--blue:#32649b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:15px}header{background:var(--navy);color:#fff;text-align:center;padding:28px 16px 24px}header h1{margin:0;font-size:27px;letter-spacing:.15em}header p{margin:9px 0 0;font-size:12px;letter-spacing:.16em;opacity:.8}.wrap{max-width:650px;margin:22px auto;padding:0 14px 40px}.note{background:#eaf1f9;color:#31547c;border-radius:12px;padding:13px 15px;font-size:13px;line-height:1.7;margin-bottom:16px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 19px;margin:0 0 16px;box-shadow:0 3px 14px #18283b08}h2{font-size:18px;margin:0 0 19px}h3{font-size:15px;margin:19px 0 10px}.field{margin:0 0 17px}label.caption{display:block;font-weight:700;margin:0 0 8px}input,select,textarea{display:block;width:100%;font:inherit;padding:12px 13px;border:1px solid #cbd4df;border-radius:10px;background:white;color:var(--navy);min-height:47px}textarea{min-height:83px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #b7d2ee;border-color:var(--blue)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choices{display:flex;gap:9px;flex-wrap:wrap}.choices label{flex:1;min-width:120px;border:1px solid #cbd4df;border-radius:11px;padding:12px;display:flex;align-items:center;gap:8px;cursor:pointer}.choices input{width:auto;min-height:0;accent-color:var(--navy)}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin:7px 0 0}.calendarHead{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.calendarHead button{width:40px;height:36px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);font-size:20px}.calendarHead strong{font-size:16px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekday{text-align:center;font-size:11px;color:var(--muted);padding:4px 0}.day{border:1px solid transparent;border-radius:9px;min-height:45px;background:#f5f7fa;color:var(--navy);font:inherit;font-size:13px}.day[disabled]{opacity:.3}.day.selected{background:var(--navy);color:#fff}.day:not([disabled]):not(.selected){border-color:#e5eaf0}.price{background:#f0f4f9;border-radius:13px;padding:16px;margin-top:4px}.price small{display:block;color:var(--muted);margin-bottom:5px}.price strong{font-size:29px;letter-spacing:.02em}.price .breakdown{font-size:12px;color:var(--muted);margin-top:7px}.button{width:100%;border:0;border-radius:12px;background:var(--navy);color:#fff;font:inherit;font-weight:700;padding:16px;min-height:52px;cursor:pointer}.button:disabled{opacity:.5}.secondary{background:#edf1f6;color:var(--navy);margin-top:10px}.review{background:#f5f7fa;padding:15px;border-radius:12px;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}.hidden{display:none!important}.status{font-size:13px;color:#31547c;margin-top:12px;line-height:1.7}.footer{text-align:center;color:#8290a0;font-size:12px;padding:5px 0 20px}@media(max-width:370px){.grid2{grid-template-columns:1fr}.card{padding:18px 14px}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>STUDIO UENO</h1>
-    <p>撮影スタジオ予約</p>
-  </header>
-  <main>
-    <div class="card">
-      <h2>ご利用希望日時</h2>
-      <label for="date">利用日</label>
-      <input id="date" type="date">
-
-      <label for="time">開始時間</label>
-      <input id="time" type="time" value="10:00">
-
-      <label for="hours">利用時間</label>
-      <select id="hours">
-        <option value="3">3時間</option>
-        <option value="4">4時間</option>
-        <option value="5">5時間</option>
-        <option value="6">6時間</option>
-        <option value="7">7時間</option>
-        <option value="8">8時間</option>
-        <option value="9">9時間</option>
-        <option value="10">10時間</option>
-        <option value="11">11時間</option>
-        <option value="12">12時間</option>
-      </select>
-
-      <label for="people">利用人数</label>
-      <input id="people" type="number" min="1" value="5">
-
-      <button onclick="preview()">内容を確認</button>
-      <div id="result" aria-live="polite"></div>
-    </div>
-  </main>
-  <script>
-    function preview() {
-      const date = document.getElementById("date").value;
-      const time = document.getElementById("time").value;
-      const hours = Number(document.getElementById("hours").value);
-      const people = Number(document.getElementById("people").value);
-      const result = document.getElementById("result");
-
-      if (!date || !time || !Number.isInteger(people) || people < 1) {
-        result.textContent = "日付・時間・人数を正しく入力してください。";
-        return;
-      }
-
-      const tier = people <= 5 ? 0 : people <= 12 ? 1 : 2;
-      const price = hours * 3500 + tier * 500;
-
-      result.textContent =
-        `利用日：${date} / 開始：${time} / ` +
-        `${hours}時間 / ${people}名 / ` +
-        `参考料金：${price.toLocaleString()}円（税込）`;
-    }
-  </script>
+<header><h1>STUDIO UENO</h1><p>STUDIO RENTAL RESERVATION</p></header>
+<main class="wrap">
+<div class="note"><b>試作版・デモ</b>：実際の空き状況は表示していません。料金は仮設定です。この画面から予約申込・メール送信・決済はできません。個人情報はテスト用の架空情報を入力してください。</div>
+<section class="card"><h2>01　ご利用日時</h2><div class="calendarHead"><button id="prev" type="button" aria-label="前の月">‹</button><strong id="monthLabel"></strong><button id="next" type="button" aria-label="次の月">›</button></div><div class="calendar" id="calendar"></div><p class="hint">日付をタップして選択してください。表示される日付はすべて「空き確認前」です。</p><div class="grid2"><div class="field"><label class="caption" for="time">開始時間</label><select id="time"></select></div><div class="field"><label class="caption" for="hours">ご利用時間</label><select id="hours"></select></div></div><div class="field"><label class="caption" for="people">ご利用人数（正確な人数）</label><input id="people" type="number" inputmode="numeric" min="1" max="999" value="5" required><p class="hint" id="tier"></p></div><div class="price"><small>参考料金（税込・仮設定）</small><strong id="price">—</strong><div class="breakdown" id="breakdown"></div></div><p class="hint">平日・土日祝は同額の想定。22:00〜翌08:00の深夜パックや延長は、今後別途対応予定です。</p></section>
+<section class="card"><h2>02　お客様情報</h2><div class="field"><label class="caption">お申し込み区分</label><div class="choices"><label><input type="radio" name="customerType" value="individual" checked> 個人</label><label><input type="radio" name="customerType" value="corporate"> 法人</label></div></div><div class="field hidden" id="companyBox"><label class="caption" for="company">会社名</label><input id="company" autocomplete="off" placeholder="例：株式会社サンプル"></div><div class="field"><label class="caption" for="name" id="nameLabel">お名前</label><input id="name" autocomplete="off" placeholder="例：山田 太郎"></div><div class="field"><label class="caption" for="email">メールアドレス</label><input id="email" type="email" autocomplete="off" placeholder="example@example.com"></div><div class="field"><label class="caption" for="phone">電話番号</label><input id="phone" type="tel" autocomplete="off" placeholder="090-0000-0000"></div><div class="field"><label class="caption" for="purpose">ご利用内容（任意）</label><textarea id="purpose" placeholder="例：商品撮影"></textarea></div><div class="field"><label class="caption">お支払い希望</label><div class="choices"><label><input type="radio" name="payment" value="銀行振込" checked> 銀行振込</label><label><input type="radio" name="payment" value="当日現金"> 当日現金</label><label><input type="radio" name="payment" value="クレジットカード"> カード</label></div><p class="hint">支払い方法の選択はデモです。カード決済機能は未接続です。</p></div><button class="button" id="reviewBtn" type="button">入力内容を確認</button><p class="status" id="error" role="alert"></p></section>
+<section class="card hidden" id="reviewSection"><h2>03　仮予約内容の確認</h2><div class="review" id="reviewText"></div><p class="hint">これは画面上の確認だけです。実際の予約申請は送信されません。</p><button class="button" id="demoBtn" type="button">デモの申し込みを完了する</button><button class="button secondary" id="editBtn" type="button">入力内容を修正する</button><p class="status" id="done" aria-live="polite"></p></section>
+<div class="footer">STUDIO UENO · RESERVATION DEMO</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);const today=new Date();today.setHours(0,0,0,0);let shown=new Date(today.getFullYear(),today.getMonth(),1);let selected=new Date(today);const pad=n=>String(n).padStart(2,'0');const fmt=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fees={3:[10500,11000,11500],4:[14000,14500,15000],5:[17500,18000,18500],6:[21000,21500,22000],7:[24500,25000,25500],8:[28000,28500,29000],9:[31500,32000,32500],10:[35000,35500,36000],11:[38500,39000,39500],12:[42000,42500,43000]};
+function renderCalendar(){const first=new Date(shown.getFullYear(),shown.getMonth(),1);$('monthLabel').textContent=`${shown.getFullYear()}年 ${shown.getMonth()+1}月`;$('prev').disabled=shown.getFullYear()===today.getFullYear()&&shown.getMonth()===today.getMonth();const el=$('calendar');el.replaceChildren();['日','月','火','水','木','金','土'].forEach(w=>{const s=document.createElement('span');s.className='weekday';s.textContent=w;el.append(s)});for(let i=0;i<first.getDay();i++)el.append(document.createElement('span'));const total=new Date(shown.getFullYear(),shown.getMonth()+1,0).getDate();for(let d=1;d<=total;d++){const dt=new Date(shown.getFullYear(),shown.getMonth(),d);const b=document.createElement('button');b.type='button';b.className='day'+(fmt(dt)===fmt(selected)?' selected':'');b.textContent=d;b.disabled=dt<today;b.setAttribute('aria-label',`${fmt(dt)}を選択`);b.setAttribute('aria-pressed',fmt(dt)===fmt(selected));b.addEventListener('click',()=>{selected=dt;renderCalendar();resetReview()});el.append(b)}}
+$('prev').onclick=()=>{shown=new Date(shown.getFullYear(),shown.getMonth()-1,1);renderCalendar()};$('next').onclick=()=>{shown=new Date(shown.getFullYear(),shown.getMonth()+1,1);renderCalendar()};
+for(let h=0;h<=23;h++){for(const m of ['00','30']){const v=`${pad(h)}:${m}`;const o=new Option(v,v);$('time').add(o)}}$('time').value='10:00';for(let h=3;h<=12;h++)$('hours').add(new Option(`${h}時間`,String(h)));$('hours').value='3';
+function calc(){const n=Number($('people').value),h=Number($('hours').value);if(!Number.isInteger(n)||n<1||n>999){$('tier').textContent='1〜999名の整数を入力してください';$('price').textContent='—';$('breakdown').textContent='';return null}const t=n<=5?0:n<=12?1:2;const labels=['5名以下','6〜12名','13名以上'];const price=fees[h][t];$('tier').textContent=`料金区分：${labels[t]}`;$('price').textContent=price.toLocaleString('ja-JP')+'円';$('breakdown').textContent=`${h}時間・${labels[t]}（正式料金表の再確認前）`;return {n,h,price}};
+function resetReview(){$('reviewSection').classList.add('hidden');$('done').textContent=''};['people','hours','time','name','email','phone','company','purpose'].forEach(id=>$(id).addEventListener('input',()=>{calc();resetReview()}));document.querySelectorAll('input[name="payment"]').forEach(x=>x.addEventListener('change',resetReview));document.querySelectorAll('input[name="customerType"]').forEach(x=>x.addEventListener('change',()=>{const corp=x.value==='corporate'&&x.checked;$('companyBox').classList.toggle('hidden',!corp);$('nameLabel').textContent=corp?'ご担当者名':'お名前';resetReview()}));
+$('reviewBtn').onclick=()=>{const v=calc(),corp=document.querySelector('input[name="customerType"]:checked').value==='corporate',company=$('company').value.trim(),name=$('name').value.trim(),email=$('email').value.trim(),phone=$('phone').value.trim();let error='';if(!v)error='人数を正しく入力してください。';else if(corp&&!company)error='会社名を入力してください。';else if(!name)error='お名前を入力してください。';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))error='メールアドレスを正しく入力してください。';else if(!/^[0-9+()\-\s]{9,20}$/.test(phone))error='電話番号を正しく入力してください。';$('error').textContent=error;if(error){resetReview();return}const payment=document.querySelector('input[name="payment"]:checked').value;const lines=[`ご利用日：${fmt(selected)}`,`開始時間：${$('time').value}`,`利用時間：${v.h}時間`,`ご利用人数：${v.n}名`,`参考料金：${v.price.toLocaleString('ja-JP')}円（税込・仮）`,`お申し込み区分：${corp?'法人':'個人'}`];if(corp)lines.push(`会社名：${company}`);lines.push(`${corp?'ご担当者名':'お名前'}：${name}`,`メール：${email}`,`電話：${phone}`,`お支払い希望：${payment}`);if($('purpose').value.trim())lines.push(`ご利用内容：${$('purpose').value.trim()}`);$('reviewText').textContent=lines.join('\n');$('reviewSection').classList.remove('hidden');$('done').textContent='';$('reviewSection').scrollIntoView({behavior:'smooth',block:'start'})};$('editBtn').onclick=()=>{resetReview();window.scrollTo({top:0,behavior:'smooth'})};$('demoBtn').onclick=()=>{$('done').textContent='デモ完了！ 実際の予約は送信・保存されていません。管理者の承認や通知もまだ動作しません。'};
+renderCalendar();calc();
+})();
+</script>
 </body>
 </html>
